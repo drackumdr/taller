@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup · Plataforma de servicios automotrices</title>
+<style>
+:root{--bg:#f1f4f9;--cd:#fff;--tx:#172033;--mu:#6b7690;--bd:#e4e9f2;--ac:#2563eb;--ac2:#7c3aed;--acs:#e8efff;--ok:#12865a;--oks:#e2f6ed;--wa:#b45f06;--was:#fff1d9;--er:#c62f3f;--ers:#fde8ea;--sh:0 1px 2px rgba(20,30,60,.05),0 6px 18px rgba(20,30,60,.06);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--cd:#171e30;--tx:#e9edf7;--mu:#97a2bd;--bd:#27314a;--ac:#6b93ff;--ac2:#a78bfa;--acs:#1f2d52;--oks:#12332a;--wa:#f0b055;--was:#3b2c10;--er:#ff7a88;--ers:#3d1a22;--sh:0 6px 18px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1320;--cd:#171e30;--tx:#e9edf7;--mu:#97a2bd;--bd:#27314a;--ac:#6b93ff;--ac2:#a78bfa;--acs:#1f2d52;--ok:#4cd091;--oks:#12332a;--wa:#f0b055;--was:#3b2c10;--er:#ff7a88;--ers:#3d1a22;--sh:0 6px 18px rgba(0,0,0,.35);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#4cd091}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(120deg,#1e3a8a,#5b21b6);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 4px 16px rgba(30,40,100,.25)}
+.top{max-width:1000px;margin:auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center}.logo small{opacity:.7;font-weight:400;font-size:12px;display:block}
+.logo i{font-style:normal;background:rgba(255,255,255,.18);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px}
+.roles{display:flex;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px;margin-left:auto}
+.roles button{border:0;background:none;color:#fff;opacity:.8;padding:7px 14px;border-radius:9px;font:inherit;font-weight:500;cursor:pointer;transition:.15s}
+.roles button.on{background:#fff;color:#1e3a8a;opacity:1}
+main{max-width:1000px;margin:auto;padding:16px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:16px;border-bottom:1px solid var(--bd)}
+.tabs button{border:0;background:none;color:var(--mu);padding:10px 14px;font:inherit;font-weight:500;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ac);border-bottom-color:var(--ac)}
+.hello{font-size:22px;font-weight:700;margin:0 0 2px}.sub{color:var(--mu);margin:0 0 14px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h3{margin:0 0 10px;font-size:15px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.grid .card{margin:0}
+.plan{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0;position:relative;overflow:hidden}
+.plan:after{content:"🚗";position:absolute;right:-6px;bottom:-14px;font-size:84px;opacity:.15}
+.plan .mu{color:rgba(255,255,255,.8)}.plan .tag{background:rgba(255,255,255,.22);color:#fff}
+.kpi{display:flex;gap:12px;align-items:center}.kpi i{font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--acs)}
+.kpi b{display:block;font-size:24px;line-height:1.1}.kpi span,.mu{color:var(--mu);font-size:13px}
+.b{border:0;background:var(--ac);color:#fff;padding:8px 14px;border-radius:10px;font:inherit;font-weight:500;cursor:pointer;margin:3px 5px 3px 0;transition:.15s}
+.b:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.b.g{background:var(--acs);color:var(--ac)}.b.r{background:var(--ers);color:var(--er)}.b.k{background:var(--ok);color:#fff}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin:3px 5px 3px 0;max-width:100%}
+input:focus,select:focus{outline:2px solid var(--ac);border-color:transparent}
+label{display:inline-flex;gap:5px;align-items:center;margin-right:10px;font-size:14px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+tr:hover td{background:var(--bg)}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;background:var(--acs);color:var(--ac)}
+.tag.ok{background:var(--oks);color:var(--ok)}.tag.wa{background:var(--was);color:var(--wa)}.tag.er{background:var(--ers);color:var(--er)}
+.st{display:flex;overflow-x:auto;padding:10px 0 6px}
+.st div{flex:1;min-width:64px;text-align:center;position:relative;font-size:11px;color:var(--mu)}
+.st div:not(:last-child):after{content:"";position:absolute;top:13px;left:55%;width:90%;height:3px;background:var(--bd)}
+.st div.d:not(:last-child):after{background:var(--ok)}
+.st span{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--bd);color:var(--mu);display:grid;place-items:center;margin:0 auto 4px;font-weight:700;font-size:12px}
+.st .d span{background:var(--ok);color:#fff}.st .c span{background:var(--ac);color:#fff;box-shadow:0 0 0 4px var(--acs)}.st .c{color:var(--tx);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.item{padding:10px 0;border-bottom:1px solid var(--bd)}.item:last-child{border:0}
+.empty{text-align:center;padding:30px 10px;color:var(--mu)}.empty b{display:block;font-size:34px}
+.log p{margin:0;padding:7px 0;border-bottom:1px dashed var(--bd)}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90%;box-shadow:var(--sh)}
+#toast.s{opacity:1;transform:translateX(-50%)}
+.role{cursor:pointer;text-align:center;padding:28px 16px;transition:.2s}.role:hover{transform:translateY(-4px);border-color:var(--ac)}.role i{font-style:normal;font-size:44px;display:block;margin-bottom:6px}
+.hero{text-align:center;padding:22px 0 24px}.hero h1{margin:0 0 6px;font-size:27px}.hero p{color:var(--mu);margin:0}
+.bar{height:10px;border-radius:6px;background:var(--bd);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.note{font-size:12px;color:var(--mu);text-align:center;padding:6px 14px 24px}
+</style></head><body>
+<header><div class="top"><div class="logo"><i>🚗</i><div>Plataforma Automotriz<small>Mockup · marca pendiente</small></div></div>
+<div class="roles" id="roles"></div></div></header>
+<main><div class="tabs" id="tabs"></div><div id="v"></div></main>
+<p class="note">Datos de ejemplo. Todo vive en memoria: al recargar se reinicia.</p>
+<div id="toast"></div>
+<script>
+const ST=['Solicitada','Agendada','Recibida','Diagnóstico','Por autorizar','Autorizada','En trabajo','Lista','Entregada'];
+const LIM=3000,CUOTA=650,$=n=>'$'+n.toLocaleString('es-MX');
+const CK=['Fotografías tomadas','Llaves recibidas','Sin objetos de valor'];
+const S={reqs:[],log:[],nt:[],hist:['12/10/2026 · Cambio de aceite y filtros · Entregada'],cuotas:[],n:1,inv:[{c:'Amortiguador delantero',m:1850,s:4},{c:'Balatas delanteras',m:780,s:6},{c:'Filtro de aceite',m:180,s:12},{c:'Terminal de dirección',m:520,s:2}]};
+function nt(m){S.nt.unshift({t:new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}),m})}
+let role=null;const tab={cliente:'inicio',taller:'cola',admin:'panel'};
+for(let k=0;k<24;k++){const d=new Date(2026,10+(k>>1),k%2?15:1);S.cuotas.push({n:k+1,f:d.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'}),st:k<2?'Pagada':'Programada',int:0})}
+const R=['cliente','taller','admin'],RL={cliente:'👤 Cliente',taller:'🔧 Taller',admin:'📊 Administrador'};
+const TABS={cliente:[['inicio','Inicio'],['pagos','Mis pagos'],['hist','Historial']],taller:[['cola','Cola de trabajo'],['inv','Inventario']],admin:[['panel','Panel'],['sol','Solicitudes'],['cob','Cobranza'],['cli','Clientes'],['rep','Reportes'],['bit','Bitácora']]};
+const $e=id=>document.getElementById(id);
+const A=(f,...p)=>`data-a="${f}" data-p='${JSON.stringify(p)}'`;
+function setRole(r){role=r;draw();window.scrollTo(0,0)}function setTab(k){tab[role]=k;draw()}
+function lg(m,u){S.log.unshift({t:new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}),m,u})}
+function toast(m){const t=$e('toast');t.textContent=m;t.className='';void t.offsetWidth;t.className='s';setTimeout(()=>t.className='',2200)}
+const G=id=>S.reqs.find(r=>r.id==id),tot=r=>r.lines.reduce((a,l)=>a+l.m,0),pay=r=>r.lines.filter(l=>l.t=='Refacción').reduce((a,l)=>a+l.m,0);
+function adv(id,st,msg,u){G(id).stage=st;lg(`#${id}: ${msg}`,u);const N={1:'Tu cita fue agendada',4:'Tienes un presupuesto por autorizar',5:'Presupuesto autorizado, el taller iniciará el trabajo',6:'Tu vehículo está en reparación',7:'Tu vehículo está listo para recoger',8:'Servicio entregado, ¡califícanos!'};if(N[st])nt(`${N[st]} (#${id})`);draw();toast(msg)}
+function nueva(){const m=$e('mo').value,d=$e('di').value;S.reqs.push({id:S.n++,mo:m,di:d,stage:0,lines:[],km:null,tec:null,au:null,fe:null});lg(`#${S.n-1}: solicitud creada (${m})`,'Cliente');draw();toast('Solicitud enviada')}
+function agendar(id){const f=$e('ag'+id).value;if(!f)return toast('Elige una fecha');G(id).fe=f;adv(id,1,'cita agendada para '+f,'Administración')}
+function recibir(id){const km=+$e('km'+id).value;if(!km)return toast('Captura el kilometraje');if(CK.some((_,i)=>!$e(`ck${id}_${i}`).checked))return toast('Completa el checklist');G(id).km=km;adv(id,2,`vehículo recibido (${km.toLocaleString('es-MX')} km)`,'Taller')}
+function addL(id){const pz=S.inv.find(x=>x.c==$e('p'+id).value);let c,t,m;if(pz){c=pz.c;t='Refacción';m=pz.m}else{c=$e('c'+id).value.trim();t=$e('t'+id).value;m=+$e('m'+id).value;if(!c||!m)return toast('Concepto y monto')}G(id).lines.push({c,t,m});lg(`#${id}: línea agregada (${c})`,'Técnico');draw()}
+function delL(id,i){G(id).lines.splice(i,1);draw()}
+function enviar(id){if(!G(id).lines.length)return toast('Agrega al menos una línea');adv(id,4,'presupuesto enviado a autorización','Taller')}
+function decide(id,ok,who){const r=G(id);if(ok){r.au=who;adv(id,5,`presupuesto autorizado por ${who}`,who)}else{r.lines=[];adv(id,3,'presupuesto rechazado, regresa a diagnóstico',who)}}
+function trab(id){const r=G(id);const f=r.lines.find(l=>l.t=='Refacción'&&(S.inv.find(x=>x.c==l.c)||{s:1}).s<1);if(f)return toast('Sin existencias: '+f.c);r.lines.filter(l=>l.t=='Refacción').forEach(l=>{const p=S.inv.find(x=>x.c==l.c);if(p){p.s--;lg(`Inventario: -1 ${p.c} (quedan ${p.s})`,'Inventario')}});r.tec=$e('te'+id).value;adv(id,6,'trabajo iniciado con '+r.tec,'Taller')}
+function fin(id){const r=G(id);S.hist.unshift(`${new Date().toLocaleDateString('es-MX')} · ${r.mo} · Entregada`);adv(id,8,'vehículo entregado (cliente conforme)','Taller')}
+function pagar(n,ok){const c=S.cuotas[n-1];if(ok===false){c.st='Fallida';c.int++;lg(`Cuota ${n}: cargo fallido (intento ${c.int})`,'Pasarela');nt(`Cargo fallido en la cuota ${n}. Se reintentará o puedes pagar ahora.`)}else{c.st='Pagada';lg(`Cuota ${n}: pago recibido ${$(CUOTA)}`,'Pasarela')}draw();toast(c.st=='Pagada'?'Pago registrado':'Cargo fallido')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=window[b.dataset.a];if(f)f(...JSON.parse(b.dataset.p||'[]'))});
+const chip=s=>`<span class="tag ${s=='Pagada'||s=='Entregada'||s=='Activo'?'ok':s=='Fallida'?'er':s=='Por autorizar'?'wa':''}">${s}</span>`;
+const steps=r=>`<div class="st">${ST.map((s,i)=>`<div class="${i<r.stage?'d':i==r.stage?'c':''}"><span>${i<r.stage?'✓':i+1}</span>${s}</div>`).join('')}</div>`;
+const empty=(i,t)=>`<div class="empty"><b>${i}</b>${t}</div>`;
+function quote(r,edit){const rows=r.lines.map((l,i)=>`<tr><td>${l.c}</td><td>${l.t}</td><td>${l.t=='Mano de obra'?'<span class="tag ok">Cubierto por plan</span>':''}</td><td>${$(l.m)}</td>${edit?`<td><button class="b r" ${A('delL',r.id,i)}>✕</button></td>`:''}</tr>`).join('');
+return `<div class="tw"><table><tr><th>Concepto</th><th>Tipo</th><th></th><th>Monto</th>${edit?'<th></th>':''}</tr>${rows||'<tr><td class="mu">Sin líneas</td></tr>'}</table></div><p class="row"><span class="mu">Total ${$(tot(r))}</span><b>A pagar por el cliente: ${$(pay(r))}</b></p>`}
+function vCliente(){const t=tab.cliente,nx=S.cuotas.find(c=>c.st!='Pagada');
+if(t=='pagos')return `<div class="card"><h3>Calendario de cuotas · 24 (días 1 y 15)</h3><div class="tw"><table><tr><th>#</th><th>Fecha</th><th>Monto</th><th>Estado</th><th></th></tr>${S.cuotas.map(c=>`<tr><td>${c.n}</td><td>${c.f}</td><td>${$(CUOTA)}</td><td>${chip(c.st)}${c.int?` <span class="mu">(${c.int} fallo/s)</span>`:''}</td><td>${nx&&nx.n==c.n?`<button class="b" ${A('pagar',c.n)}>Pagar ahora</button>`:''}</td></tr>`).join('')}</table></div></div>`;
+if(t=='hist')return `<div class="card"><h3>Historial del vehículo</h3>${S.hist.map(h=>`<div class="item">🔧 ${h}</div>`).join('')}</div>`;
+const act=S.reqs.filter(r=>r.stage<8);
+return `<p class="hello">Hola, Carlos 👋</p><p class="sub">Todo lo de tu vehículo en un solo lugar.</p>
+<div class="grid" style="margin-bottom:14px"><div class="card plan"><h3>Mi plan</h3><b style="font-size:17px">Protección Preventiva + Correctiva</b><p class="mu">12 meses · ${S.cuotas.filter(c=>c.st=='Pagada').length}/24 cuotas pagadas</p>${chip('Activo')}</div>
+<div class="card"><h3>🚘 Mi vehículo</h3><b>Nissan Versa 2020</b><p class="mu" style="margin:0">Placas ABC-123-D · 48,200 km</p></div>
+<div class="card"><h3>💳 Próxima cuota</h3><b style="font-size:22px">${nx?$(CUOTA):'—'}</b><p class="mu" style="margin:0">${nx?nx.f:'Sin pendientes'}</p></div></div>
+<div class="card"><h3>🔔 Notificaciones</h3>${S.nt.slice(0,4).map(n=>`<div class="item"><span class="mu">${n.t}</span> · ${n.m}</div>`).join('')||'<span class="mu">Sin notificaciones</span>'}</div><div class="card"><h3>Solicitar servicio</h3><select id="mo"><option>Ruido en la suspensión</option><option>Servicio preventivo</option><option>Revisión de frenos</option><option>Otro</option></select><select id="di"><option>Mañana</option><option>Tarde</option></select><button class="b" ${A('nueva')}>Enviar solicitud</button></div>
+${act.map(r=>`<div class="card"><div class="row"><h3>Solicitud #${r.id} · ${r.mo}</h3>${chip(ST[r.stage])}</div>${steps(r)}${r.fe?`<p class="mu">📅 Cita: ${r.fe}</p>`:''}
+${r.stage==4?`<h3>Presupuesto por autorizar</h3>${quote(r)}${tot(r)>LIM?`<span class="tag wa">Supera ${$(LIM)}: requiere autorización de administración</span>`:`<button class="b k" ${A('decide',r.id,true,'Cliente')}>Autorizar</button><button class="b r" ${A('decide',r.id,false,'Cliente')}>Rechazar</button>`}`:''}
+${r.stage>4&&r.lines.length?quote(r):''}</div>`).join('')||empty('🛠️','Sin solicitudes activas')}${S.reqs.filter(r=>r.stage==8).map(r=>`<div class="card"><div class="row"><h3>✅ #${r.id} · ${r.mo} entregado</h3>${r.rt?`<span class="tag ok">Calificaste ${'★'.repeat(r.rt)}</span>`:''}</div>${r.rt?'':`<p class="mu">¿Cómo fue el servicio?</p>${[1,2,3,4,5].map(n=>`<button class="b g" ${A('rate',r.id,n)}>${n}★</button>`).join('')}`}</div>`).join('')}`}
+function vTaller(){if(tab.taller=='inv')return invView();const q=S.reqs.filter(r=>r.stage>0&&r.stage<8);
+return `<p class="hello">Panel del taller</p><p class="sub">Capacidad hoy: <b>${q.length}/6</b> vehículos · Técnicos: Luis, Marta</p>`+(q.map(r=>{let a='';const s=r.stage;
+if(s==1)a=`<p class="mu">Recepción</p><input id="km${r.id}" type="number" placeholder="Kilometraje"><br>${CK.map((c,i)=>`<label><input type="checkbox" id="ck${r.id}_${i}"> ${c}</label>`).join('')}<br><button class="b" ${A('recibir',r.id)}>Registrar recepción</button>`;
+if(s==2)a=`<button class="b" ${A('adv',r.id,3,'diagnóstico iniciado','Técnico')}>Iniciar diagnóstico</button>`;
+if(s==3)a=`${quote(r,1)}<select id="p${r.id}"><option value="">Pieza del inventario…</option>${S.inv.map(x=>`<option>${x.c}</option>`).join('')}</select> o <input id="c${r.id}" placeholder="Concepto libre"><select id="t${r.id}"><option>Mano de obra</option><option>Refacción</option></select><input id="m${r.id}" type="number" placeholder="Monto" style="width:110px"><button class="b g" ${A('addL',r.id)}>+ Agregar</button><br><button class="b" ${A('enviar',r.id)}>Enviar a autorización</button>`;
+if(s==4)a=`<span class="tag wa">Esperando autorización · ${$(tot(r))}</span>`;
+if(s==5)a=`<p class="mu">Autorizado por ${r.au}</p><select id="te${r.id}"><option>Luis</option><option>Marta</option></select><button class="b" ${A('trab',r.id)}>Iniciar trabajo</button>`;
+if(s==6)a=`<p class="mu">Técnico: ${r.tec}</p><button class="b" ${A('adv',r.id,7,'trabajo terminado, revisión final OK','Taller')}>Marcar terminado</button>`;
+if(s==7)a=`<button class="b k" ${A('fin',r.id)}>Entregar al cliente</button>`;
+return `<div class="card"><div class="row"><h3>#${r.id} · Nissan Versa · ${r.mo}</h3>${chip(ST[s])}</div>${steps(r)}${a}</div>`}).join('')||empty('🔧','Nada en cola. Crea una solicitud como Cliente y agéndala como Administrador.'))}
+function vAdmin(){const t=tab.admin,a=S.reqs;if(t=='rep')return repView();
+if(t=='sol')return `<div class="card"><h3>Solicitudes</h3>${a.map(r=>`<div class="item row"><span>#${r.id} · ${r.mo} · ${r.di} ${chip(ST[r.stage])}</span><span>${r.stage==0?`<input type="date" id="ag${r.id}"><button class="b" ${A('agendar',r.id)}>Agendar</button>`:''}${r.stage==4?`<b>${$(tot(r))}</b> <button class="b k" ${A('decide',r.id,true,'Administración')}>Autorizar</button><button class="b r" ${A('decide',r.id,false,'Administración')}>Rechazar</button>`:''}</span></div>`).join('')||empty('📋','Sin solicitudes')}</div>`;
+if(t=='cob')return `<div class="card"><h3>Cobranza · próximas cuotas</h3><div class="tw"><table><tr><th>#</th><th>Fecha</th><th>Estado</th><th></th></tr>${S.cuotas.filter(c=>c.st!='Pagada').slice(0,6).map(c=>`<tr><td>${c.n}</td><td>${c.f}</td><td>${chip(c.st)}</td><td>${c.st=='Fallida'?`<button class="b" ${A('pagar',c.n)}>Reintentar</button>`:`<button class="b r" ${A('pagar',c.n,false)}>Simular fallo</button><button class="b g" ${A('pagar',c.n)}>Cobrar</button>`}</td></tr>`).join('')}</table></div></div>`;
+if(t=='cli')return `<div class="card"><h3>Clientes · piloto 1 de 20 vehículos</h3><div class="tw"><table><tr><th>Cliente</th><th>Vehículo</th><th>Plan</th><th>Estado</th></tr><tr><td>Carlos Mendoza</td><td>Nissan Versa 2020</td><td>Preventiva + Correctiva</td><td>${chip('Activo')}</td></tr><tr><td>Ana Ruiz</td><td>VW Jetta 2018</td><td>Preventiva</td><td>${chip('Activo')}</td></tr><tr><td>Jorge Salas</td><td>Kia Rio 2021</td><td>Preventiva + Correctiva</td><td><span class="tag wa">Pago vencido</span></td></tr></table></div></div>`;
+if(t=='bit')return `<div class="card log"><h3>Bitácora de actividad</h3>${S.log.map(l=>`<p><span class="mu">${l.t}</span> · <b>${l.u}</b> · ${l.m}</p>`).join('')||empty('🕒','Sin eventos aún')}</div>`;
+const pg=S.cuotas.filter(c=>c.st=='Pagada').length,K=(i,n,l)=>`<div class="card kpi"><i>${i}</i><div><b>${n}</b><span>${l}</span></div></div>`;
+return `<p class="hello">Panel general</p><p class="sub">Resumen de la operación</p><div class="grid" style="margin-bottom:14px">${K('👥',3,'Clientes activos')}${K('📋',a.filter(r=>r.stage<8).length,'Solicitudes abiertas')}${K('💰',$(pg*CUOTA),'Cobrado (cliente demo)')}${K('⏳',a.filter(r=>r.stage==4).length,'Por autorizar')}</div>
+<div class="card"><h3>Solicitudes por etapa</h3>${ST.map(s=>`<div class="item row"><span>${s}</span><b>${a.filter(r=>ST[r.stage]==s).length}</b></div>`).join('')}</div>`}
+function rate(id,n){G(id).rt=n;lg(`#${id}: calificación ${n}★`,'Cliente');draw();toast('¡Gracias por calificar!')}
+function resurtir(i){S.inv[i].s+=5;lg(`Inventario: +5 ${S.inv[i].c}`,'Taller');draw();toast('Inventario actualizado')}
+function invView(){return `<div class="card"><h3>Inventario de refacciones</h3><div class="tw"><table><tr><th>Pieza</th><th>Precio</th><th>Existencias</th><th></th></tr>${S.inv.map((p,i)=>`<tr><td>${p.c}</td><td>${$(p.m)}</td><td>${p.s<3?`<span class="tag ${p.s?'wa':'er'}">${p.s} · ${p.s?'bajo':'agotado'}</span>`:p.s}</td><td><button class="b g" ${A('resurtir',i)}>+5</button></td></tr>`).join('')}</table></div><p class="mu">Al iniciar un trabajo se descuenta cada refacción del presupuesto. Sin existencias, el trabajo no inicia.</p></div>`}
+function repView(){const c=S.cuotas,n=x=>c.filter(y=>y.st==x).length,P=(l,v,m)=>`<div class="item"><div class="row"><span>${l}</span><b>${v}</b></div><div class="bar"><i style="width:${m?Math.round(v/m*100):0}%"></i></div></div>`,K=(i,v,l)=>`<div class="card kpi"><i>${i}</i><div><b>${v}</b><span>${l}</span></div></div>`;
+const ok=S.reqs.filter(r=>r.stage>=5),rs=S.reqs.filter(r=>r.rt),av=rs.length?(rs.reduce((a,r)=>a+r.rt,0)/rs.length).toFixed(1)+' ★':'—',mo={};S.reqs.forEach(r=>mo[r.mo]=(mo[r.mo]||0)+1);
+return `<div class="grid" style="margin-bottom:14px">${K('🧾',$(ok.reduce((a,r)=>a+pay(r),0)),'Cobrado en refacciones')}${K('🛡️',$(ok.reduce((a,r)=>a+tot(r)-pay(r),0)),'Mano de obra cubierta por plan')}${K('⭐',av,'Calificación promedio')}</div><div class="card"><h3>Estado de cuotas</h3>${P('Pagadas',n('Pagada'),24)}${P('Programadas',n('Programada'),24)}${P('Fallidas',n('Fallida'),24)}</div><div class="card"><h3>Servicios por motivo</h3>${Object.keys(mo).map(k=>P(k,mo[k],S.reqs.length)).join('')||'<span class="mu">Sin datos aún</span>'}</div>`}
+function landing(){const c=(r,i,t,d)=>`<div class="card role" ${A('setRole',r)}><i>${i}</i><h3>${t}</h3><p class="mu">${d}</p><span class="b">Entrar →</span></div>`;
+return `<div class="hero"><h1>Plataforma de servicios automotrices</h1><p>Simulación del flujo completo. Elige desde qué perspectiva quieres verlo.</p></div><div class="grid">${c('cliente','👤','Cliente','Consulta tu plan, paga cuotas, solicita servicio, autoriza presupuestos y califica')}${c('taller','🔧','Taller','Recibe vehículos, diagnostica, cotiza con piezas del inventario y entrega')}${c('admin','📊','Administrador','Agenda citas, autoriza, supervisa cobranza y revisa reportes')}</div><div class="card" style="margin-top:14px"><h3>Cómo probarlo</h3><p class="mu" style="margin:0">1) Cliente solicita servicio → 2) Administrador agenda → 3) Taller recibe, diagnostica y cotiza → 4) Cliente o Administrador autoriza → 5) Taller ejecuta y entrega → 6) Cliente califica. Usa "Cambiar vista" arriba para saltar entre roles.</p></div>`}
+function draw(){$e('roles').innerHTML=role?`<button class="on" ${A('setRole',null)}>⌂ Cambiar vista · ${RL[role]}</button>`:'';
+$e('tabs').style.display=role?'':'none';$e('tabs').innerHTML=role?TABS[role].map(([k,n])=>`<button class="${tab[role]==k?'on':''}" ${A('setTab',k)}>${n}</button>`).join(''):'';
+$e('v').innerHTML=role?{cliente:vCliente,taller:vTaller,admin:vAdmin}[role]():landing()}
+draw();
+</script></body></html>

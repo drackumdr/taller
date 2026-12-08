@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plataforma de servicios automotrices · Mockup v2</title>
+<style>
+:root{
+  --bg:#f4f6fb;--bg2:#eaeef7;--card:#fff;--card2:#fafbff;--tx:#0f172a;--tx2:#334155;--mu:#64748b;--mu2:#94a3b8;
+  --bd:#e2e8f0;--bd2:#cbd5e1;--ac:#2563eb;--ac-h:#1d4ed8;--ac2:#7c3aed;--ac-s:#eff4ff;
+  --ok:#059669;--ok-s:#ecfdf5;--wa:#d97706;--wa-s:#fffbeb;--er:#dc2626;--er-s:#fef2f2;--info:#0891b2;--info-s:#ecfeff;
+  --sh-sm:0 1px 2px rgba(15,23,42,.05);--sh:0 1px 3px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+  --sh-lg:0 20px 50px rgba(15,23,42,.15);
+  --r-sm:8px;--r:12px;--r-lg:16px;--r-xl:20px;
+  --grad:linear-gradient(135deg,#1e40af,#7c3aed);--grad2:linear-gradient(135deg,#2563eb,#8b5cf6);
+  --ff:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0b1120;--bg2:#0f172a;--card:#111b2e;--card2:#152036;--tx:#e2e8f0;--tx2:#cbd5e1;--mu:#94a3b8;--mu2:#64748b;
+  --bd:#1e293b;--bd2:#334155;--ac:#60a5fa;--ac-h:#93c5fd;--ac2:#a78bfa;--ac-s:#1e293b;
+  --ok:#34d399;--ok-s:#064e3b;--wa:#fbbf24;--wa-s:#451a03;--er:#f87171;--er-s:#450a0a;--info:#22d3ee;--info-s:#083344;
+  --sh-sm:0 1px 2px rgba(0,0,0,.3);--sh:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);--sh-lg:0 20px 50px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--safe-top)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 var(--ff);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ac)}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:var(--grad);color:#fff;box-shadow:0 4px 20px rgba(30,40,100,.25);padding-top:var(--safe-top)}
+.top{max-width:1100px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px}
+.brand .mark{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:20px;backdrop-filter:blur(6px)}
+.brand small{display:block;font-weight:400;font-size:11px;opacity:.75;letter-spacing:.02em}
+.top-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
+.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:38px;height:38px;border-radius:10px;cursor:pointer;display:grid;place-items:center;font-size:17px;position:relative;transition:.15s}
+.icon-btn:hover{background:rgba(255,255,255,.26)}
+.icon-btn .badge{position:absolute;top:3px;right:3px;background:#f43f5e;color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center;padding:0 4px;border:2px solid #1e40af}
+.role-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);padding:5px 6px 5px 14px;border-radius:999px;font-size:13px;font-weight:500}
+.role-pill button{background:#fff;color:#1e40af;border:0;padding:6px 12px;border-radius:999px;font:inherit;font-weight:600;font-size:12px;cursor:pointer}
+
+/* MAIN */
+main{max-width:1100px;margin:auto;padding:18px 16px 40px}
+.page-head{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+.page-head h1{font-size:24px;letter-spacing:-.01em}
+.page-head p{color:var(--mu);margin:2px 0 0;font-size:14px}
+.page-head .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+/* TABS */
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:18px;padding-bottom:2px;scrollbar-width:thin}
+.tabs::-webkit-scrollbar{height:4px}
+.tabs::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:4px}
+.tab{border:1px solid transparent;background:transparent;color:var(--mu);padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:.15s;display:flex;gap:6px;align-items:center}
+.tab:hover{background:var(--ac-s);color:var(--ac)}
+.tab.on{background:var(--ac);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.tab .cnt{background:rgba(255,255,255,.25);padding:0 7px;border-radius:10px;font-size:11px;font-weight:700}
+.tab:not(.on) .cnt{background:var(--bd);color:var(--mu)}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);padding:18px;margin-bottom:14px;box-shadow:var(--sh-sm);transition:box-shadow .2s}
+.card:hover{box-shadow:var(--sh)}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-h h3{font-size:15px;display:flex;gap:8px;align-items:center}
+.card-h .sub{color:var(--mu);font-size:12px;font-weight:400}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid .card{margin:0}
+
+/* KPI */
+.kpi{display:flex;gap:12px;align-items:center}
+.kpi .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--ac-s);color:var(--ac);flex-shrink:0}
+.kpi .ico.ok{background:var(--ok-s);color:var(--ok)}
+.kpi .ico.wa{background:var(--wa-s);color:var(--wa)}
+.kpi .ico.er{background:var(--er-s);color:var(--er)}
+.kpi .ico.info{background:var(--info-s);color:var(--info)}
+.kpi b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.01em}
+.kpi small{color:var(--mu);font-size:12.5px;display:block;margin-top:2px}
+
+/* PLAN card */
+.plan{background:var(--grad);color:#fff;border:0;position:relative;overflow:hidden}
+.plan:after{content:"🚗";position:absolute;right:-8px;bottom:-20px;font-size:96px;opacity:.13}
+.plan h3,.plan b,.plan p{color:#fff;position:relative;z-index:1}
+.plan .mu{color:rgba(255,255,255,.8)!important}
+.plan .progress{background:rgba(255,255,255,.22);height:6px;border-radius:4px;overflow:hidden;margin-top:8px}
+.plan .progress i{display:block;height:100%;background:#fff;transition:width .4s}
+
+/* BUTTONS */
+.btn{border:0;background:var(--ac);color:#fff;padding:9px 14px;border-radius:10px;font:inherit;font-weight:500;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:.15s;line-height:1.2}
+.btn:hover{background:var(--ac-h);transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:var(--ac-s);color:var(--ac)}
+.btn.ghost:hover{background:var(--ac);color:#fff}
+.btn.succ{background:var(--ok)}.btn.succ:hover{background:#047857;box-shadow:0 4px 12px rgba(5,150,105,.3)}
+.btn.dang{background:var(--er)}.btn.dang:hover{background:#b91c1c;box-shadow:0 4px 12px rgba(220,38,38,.3)}
+.btn.warn{background:var(--wa)}.btn.warn:hover{background:#b45309}
+.btn.plain{background:transparent;color:var(--mu);border:1px solid var(--bd)}
+.btn.plain:hover{background:var(--bg2);color:var(--tx);box-shadow:none}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+.btn.block{width:100%;justify-content:center}
+
+/* INPUTS */
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-size:12.5px;font-weight:600;color:var(--tx2)}
+.field label .req{color:var(--er)}
+.input,.select,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;font-size:14px;width:100%;transition:.15s}
+.input:focus,.select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:-1px;border-color:transparent;background:var(--card)}
+textarea{resize:vertical;min-height:60px;font-family:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row .field{flex:1;min-width:120px;margin-bottom:0}
+.check{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;cursor:pointer;font-size:13.5px;transition:.15s;background:var(--card)}
+.check:hover{border-color:var(--ac)}
+.check input{cursor:pointer;accent-color:var(--ac)}
+.check.done{background:var(--ok-s);border-color:var(--ok);color:var(--ok);text-decoration:line-through}
+
+/* TAG/BADGE */
+.tag{display:inline-flex;gap:4px;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--ac-s);color:var(--ac);white-space:nowrap}
+.tag.ok{background:var(--ok-s);color:var(--ok)}
+.tag.wa{background:var(--wa-s);color:var(--wa)}
+.tag.er{background:var(--er-s);color:var(--er)}
+.tag.info{background:var(--info-s);color:var(--info)}
+.tag.gray{background:var(--bg2);color:var(--mu)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+
+/* TABLE */
+.tw{overflow-x:auto;margin:0 -18px;padding:0 18px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+tbody tr{transition:.1s}
+tbody tr:hover td{background:var(--card2)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+
+/* STEPPER */
+.stepper{display:flex;overflow-x:auto;padding:14px 4px 8px;scrollbar-width:thin}
+.step{flex:1;min-width:76px;text-align:center;position:relative;font-size:11px;color:var(--mu);padding:0 4px}
+.step::before{content:"";position:absolute;top:13px;left:calc(-50% + 14px);width:calc(100% - 28px);height:2px;background:var(--bd)}
+.step:first-child::before{display:none}
+.step.done::before,.step.current::before{background:var(--ok)}
+.step .dot-c{width:28px;height:28px;border-radius:50%;background:var(--bd);color:var(--mu);display:grid;place-items:center;margin:0 auto 6px;font-weight:700;font-size:12px;position:relative;z-index:1;transition:.25s}
+.step.done .dot-c{background:var(--ok);color:#fff}
+.step.current .dot-c{background:var(--ac);color:#fff;box-shadow:0 0 0 4px var(--ac-s);animation:pulse 2s infinite}
+.step.current{color:var(--tx);font-weight:600}
+.step.done{color:var(--tx2)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px var(--ac-s)}50%{box-shadow:0 0 0 7px var(--ac-s)}}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:22px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--bd)}
+.tl-item{position:relative;padding:6px 0 10px}
+.tl-item::before{content:"";position:absolute;left:-22px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--ac);border:2px solid var(--card);box-shadow:0 0 0 2px var(--ac)}
+.tl-item.ok::before{background:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.tl-item .meta{font-size:12px;color:var(--mu)}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;animation:fadeIn .2s}
+.modal{background:var(--card);border-radius:var(--r-xl);max-width:640px;width:100%;box-shadow:var(--sh-lg);animation:slideUp .25s;margin:auto}
+.modal-h{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--bd);gap:10px;flex-wrap:wrap}
+.modal-h h2{font-size:18px}
+.modal-b{padding:20px 22px;max-height:70vh;overflow-y:auto}
+.modal-f{padding:14px 22px;border-top:1px solid var(--bd);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.modal-x{background:transparent;border:0;font-size:22px;cursor:pointer;color:var(--mu);width:32px;height:32px;border-radius:8px;display:grid;place-items:center}
+.modal-x:hover{background:var(--bg2);color:var(--tx)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* TOASTS */
+.toasts{position:fixed;bottom:calc(18px + var(--safe-bottom));right:18px;z-index:200;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 36px);pointer-events:none}
+.toast{background:var(--tx);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:500;box-shadow:var(--sh-lg);display:flex;gap:10px;align-items:center;animation:toastIn .25s;pointer-events:auto;max-width:360px}
+.toast.succ{background:var(--ok);color:#fff}
+.toast.err{background:var(--er);color:#fff}
+.toast.info{background:var(--info);color:#fff}
+@keyframes toastIn{from{transform:translateX(50px);opacity:0}to{transform:translateX(0);opacity:1}}
+.toast.out{animation:toastOut .25s forwards}
+@keyframes toastOut{to{transform:translateX(50px);opacity:0}}
+
+/* NOTIF PANEL */
+.notif-panel{position:fixed;top:64px;right:16px;width:min(360px,calc(100vw - 32px));background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);box-shadow:var(--sh-lg);z-index:60;max-height:70vh;overflow:hidden;display:flex;flex-direction:column;animation:slideUp .2s}
+.notif-panel .nhead{padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.notif-panel .nlist{overflow-y:auto;padding:6px}
+.notif-panel .nitem{padding:9px 12px;border-radius:8px;font-size:13px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.notif-panel .nitem:hover{background:var(--bg2)}
+.notif-panel .nitem.unread{background:var(--ac-s)}
+.notif-panel .nitem .ndot{width:8px;height:8px;border-radius:50%;background:var(--ac);margin-top:6px;flex-shrink:0}
+.notif-panel .nitem.read .ndot{background:var(--bd2)}
+
+/* EMPTY */
+.empty{text-align:center;padding:34px 14px;color:var(--mu)}
+.empty .ic{font-size:40px;display:block;margin-bottom:8px;opacity:.7}
+.empty b{display:block;color:var(--tx);font-weight:600;margin-bottom:4px;font-size:15px}
+.empty p{font-size:13px;margin:0}
+
+/* CHART */
+.chart{margin-top:6px}
+.chart-row{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.chart-row .lbl{display:flex;justify-content:space-between;font-size:13px}
+.chart-row .lbl b{font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grad2);border-radius:4px;transition:width .5s}
+.bar.ok i{background:linear-gradient(90deg,#059669,#10b981)}
+.bar.wa i{background:linear-gradient(90deg,#d97706,#f59e0b)}
+.bar.er i{background:linear-gradient(90deg,#dc2626,#ef4444)}
+
+/* EVIDENCE */
+.evidence{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}
+.ev{aspect-ratio:1;border:2px dashed var(--bd2);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--mu);text-align:center;padding:6px;cursor:pointer;transition:.15s;background:var(--card2)}
+.ev:hover{border-color:var(--ac);color:var(--ac);background:var(--ac-s)}
+.ev.done{border-style:solid;border-color:var(--ok);background:var(--ok-s);color:var(--ok)}
+.ev .ic{font-size:24px;margin-bottom:2px}
+
+/* SEARCH/FILTER */
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.search{flex:1;min-width:180px;position:relative}
+.search input{padding-left:34px}
+.search::before{content:"🔍";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.6}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--card);font-size:12.5px;cursor:pointer;transition:.15s;font-weight:500}
+.chip:hover{border-color:var(--ac);color:var(--ac)}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+
+/* LANDING */
+.landing{text-align:center;padding:20px 0 30px;animation:fadeIn .3s}
+.landing h1{font-size:30px;margin-bottom:8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em}
+.landing p{color:var(--mu);font-size:15px;max-width:520px;margin:0 auto 26px}
+.role-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;max-width:900px;margin:0 auto}
+.role-card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-xl);padding:26px 20px;cursor:pointer;transition:.25s;text-align:center;box-shadow:var(--sh-sm)}
+.role-card:hover{transform:translateY(-4px);border-color:var(--ac);box-shadow:var(--sh)}
+.role-card .ic{font-size:42px;display:block;margin-bottom:10px}
+.role-card h3{font-size:17px;margin-bottom:6px}
+.role-card p{color:var(--mu);font-size:13px;margin:0 0 14px;min-height:52px}
+.role-card .btn{width:100%;justify-content:center}
+
+/* MISC */
+.muted{color:var(--mu)}
+.small{font-size:12.5px}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.divider{height:1px;background:var(--bd);margin:14px 0}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px}
+.kv dt{color:var(--mu);font-weight:500}
+.kv dd{margin:0;font-weight:500}
+.note{text-align:center;color:var(--mu);font-size:12px;padding:14px}
+.link{background:none;border:0;color:var(--ac);cursor:pointer;padding:0;font:inherit;text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">
+      <div class="mark">🚗</div>
+      <div>Plataforma Automotriz<small>Mockup interactivo · v2</small></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-theme" title="Cambiar tema">🌙</button>
+      <button class="icon-btn" id="btn-notif" title="Notificaciones">🔔<span class="badge" id="notif-badge" style="display:none">0</span></button>
+      <div id="role-pill"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="tabs"></div>
+  <div id="v"></div>
+</main>
+
+<div class="toasts" id="toasts"></div>
+<div id="modal-root"></div>
+
+<script>
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const money = n => '$' + Number(n).toLocaleString('es-MX');
+const today = () => new Date().toISOString().slice(0,10);
+const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'});
+const nowTime = () => new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+const uid = () => Date.now() + Math.floor(Math.random()*1000);
+
+const A = (fn, ...args) => `data-a="${fn}" data-p='${JSON.stringify(args).replace(/'/g,"&#39;")}'`;
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]');
+  if (t) { const f = window[t.dataset.a]; if (f) f(...JSON.parse((t.dataset.p || '[]').replace(/&#39;/g,"'"))); return; }
+  const c = e.target.closest('[data-close]');
+  if (c) closeModal();
+  const nc = e.target.closest('[data-notif-close]');
+  if (nc) { const p = $('#notif-panel'); if (p) p.remove(); }
+});
+
+/* ============================================================
+   ESTADO
+   ============================================================ */
+const STORAGE_KEY = 'auto-mockup-v2';
+const STAGES = ['Solicitada','Agendada','Recibida','Diagnóstico','Por autorizar','Autorizada','En trabajo','Lista','Entregada'];
+const LIMIT = 3000;
+const CUOTA = 650;
+const CHECKLIST = ['Fotografías tomadas','Llaves recibidas','Sin objetos de valor','Tanque de gasolina registrado'];
+
+function seed() {
+  const cuotas = [];
+  for (let i=0;i<24;i++) {
+    const d = new Date(2026, 10 + Math.floor(i/2), i%2 ? 15 : 1);
+    cuotas.push({ n:i+1, fecha:d.toISOString().slice(0,10), estado: i<2?'Pagada':'Programada', intentos:0 });
+  }
+  return {
+    clients:[{id:1, nombre:'Carlos Mendoza', email:'carlos@ejemplo.mx', tel:'55 1234 5678', rfc:'MECJ850101ABC', created:'2025-10-12'}],
+    vehicles:[{id:1, clientId:1, marca:'Nissan', modelo:'Versa', year:2020, placas:'ABC-123-D', vin:'3N1AB7AP4LY000000', km:48200}],
+    plan:{ id:1, nombre:'Protección Preventiva + Correctiva', meses:12, cuota:CUOTA, beneficios:['Servicios preventivos ilimitados','2 correctivos al año','Diagnóstico sin costo','Asistencia vial 24/7'] },
+    cuotas,
+    requests:[],
+    inventory:[
+      { id:1, concepto:'Amortiguador delantero', marca:'Monroe', precio:1850, stock:4, min:2 },
+      { id:2, concepto:'Balatas delanteras', marca:'Bosch', precio:780, stock:6, min:3 },
+      { id:3, concepto:'Filtro de aceite', marca:'Fram', precio:180, stock:12, min:4 },
+      { id:4, concepto:'Terminal de dirección', marca:'Moog', precio:520, stock:2, min:2 },
+      { id:5, concepto:'Aceite sintético 5W-30', marca:'Mobil', precio:850, stock:8, min:3 }
+    ],
+    log:[{ at:new Date().toISOString(), who:'Sistema', text:'Plataforma inicializada' }],
+    notifications:[],
+    history:[{ fecha:'2026-10-12', motivo:'Cambio de aceite y filtros', estado:'Entregada' }],
+    counters:{ req:1, client:2, vehicle:2, inv:6 }
+  };
+}
+
+let state;
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) { state = JSON.parse(raw); return; }
+  } catch(e){}
+  state = seed();
+  save();
+}
+function reset() {
+  if (!confirm('¿Reiniciar la demo? Se borrarán los datos locales.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = seed(); save(); role = null; draw();
+  toast('Demo reiniciada','info');
+}
+
+function getReq(id) { return state.requests.find(r => r.id === Number(id)); }
+function getClient(id) { return state.clients.find(c => c.id === Number(id)); }
+function getVehicle(id) { return state.vehicles.find(v => v.id === Number(id)); }
+function total(r) { return r.lines.reduce((a,l)=>a+l.monto,0); }
+function refacciones(r) { return r.lines.filter(l=>l.tipo==='Refacción').reduce((a,l)=>a+l.monto,0); }
+
+/* ============================================================
+   ACCIONES / EVENTOS
+   ============================================================ */
+function log(text, who='Sistema') {
+  state.log.unshift({ at:new Date().toISOString(), who, text });
+  if (state.log.length > 200) state.log.length = 200;
+}
+function notify(text) {
+  state.notifications.unshift({ id:uid(), text, read:false, at:new Date().toISOString() });
+  if (state.notifications.length > 40) state.notifications.length = 40;
+  updateNotifBadge();
+}
+function updateNotifBadge() {
+  const b = $('#notif-badge');
+  const unread = state.notifications.filter(n=>!n.read).length;
+  if (unread) { b.style.display='grid'; b.textContent = unread > 9 ? '9+' : unread; }
+  else b.style.display = 'none';
+}
+function toast(msg, type='default') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  const icons = { succ:'✓', err:'✕', info:'ℹ', default:'•' };
+  el.innerHTML = `<span style="font-size:16px">${icons[type]||'•'}</span><span>${msg}</span>`;
+  $('#toasts').appendChild(el);
+  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.remove(), 250); }, 2800);
+}
+function addTimeline(id, who, text) {
+  const r = getReq(id); if (!r) return;
+  r.timeline = r.timeline || [];
+  r.timeline.push({ at:new Date().toISOString(), who, text });
+}
+function advance(id, toStage, msg, who, notifyMsg) {
+  const r = getReq(id); if (!r) return;
+  r.stage = toStage;
+  addTimeline(id, who, msg);
+  log(`#${id}: ${msg}`, who);
+  if (notifyMsg) notify(notifyMsg);
+  save(); draw(); toast(msg, 'succ');
+}
+
+/* --- Solicitud (cliente) --- */
+function newRequest() {
+  const motive = $('#rq-motive').value;
+  const avail = $('#rq-avail').value;
+  const desc = ($('#rq-desc')?.value || '').trim();
+  const id = state.counters.req++;
+  state.requests.push({
+    id, clientId:1, vehicleId:1, motive, availability:avail, description:desc,
+    stage:0, date:today(), appointment:null, km:null, tech:null,
+    evidence:[], lines:[], tasks:[], authorizations:[], timeline:[],
+    rating:null, ratingNote:''
+  });
+  addTimeline(id, 'Cliente', 'Solicitud creada');
+  log(`Solicitud #${id} creada (${motive})`, 'Cliente');
+  notify(`Tu solicitud #${id} fue recibida`);
+  save(); draw(); toast('Solicitud enviada','succ');
+}
+
+/* --- Agendar (admin) --- */
+function agendar(id) {
+  const f = $('#ag'+id)?.value;
+  if (!f) return toast('Elige una fecha','err');
+  const r = getReq(id); r.appointment = f;
+  advance(id, 1, `cita agendada para ${fmtDate(f)}`, 'Administración', `Tu cita fue agendada (#${id})`);
+}
+
+/* --- Recepción (taller) --- */
+function recibir(id) {
+  const km = +$('#km'+id)?.value;
+  if (!km) return toast('Captura el kilometraje','err');
+  const allDone = CHECKLIST.every((_,i)=> $('#ck'+id+'_'+i)?.checked);
+  if (!allDone) return toast('Completa el checklist','err');
+  const r = getReq(id);
+  r.km = km; r.evidence = CHECKLIST.map(c=>({label:c, done:true}));
+  const v = getVehicle(r.vehicleId); if (v) v.km = km;
+  advance(id, 2, `vehículo recibido (${km.toLocaleString('es-MX')} km)`, 'Taller', `Tu vehículo fue recibido (#${id})`);
+}
+
+/* --- Diagnóstico --- */
+function iniciarDiagnostico(id) {
+  advance(id, 3, 'diagnóstico iniciado', 'Técnico');
+}
+
+/* --- Líneas de presupuesto --- */
+function addLine(id) {
+  const r = getReq(id);
+  const pzId = $('#pz'+id)?.value;
+  let concepto, tipo, monto;
+  if (pzId) {
+    const p = state.inventory.find(x=>x.id===Number(pzId));
+    if (!p) return toast('Pieza no válida','err');
+    concepto = p.concepto; tipo='Refacción'; monto=p.precio;
+  } else {
+    concepto = $('#c'+id)?.value.trim();
+    tipo = $('#tp'+id)?.value;
+    monto = +$('#m'+id)?.value;
+    if (!concepto || !monto) return toast('Concepto y monto requeridos','err');
+  }
+  r.lines.push({ id:uid(), concepto, tipo, monto });
+  addTimeline(id, 'Taller', `línea agregada: ${concepto}`);
+  save(); draw(); toast('Línea agregada','succ');
+}
+function delLine(id, lid) {
+  const r = getReq(id);
+  r.lines = r.lines.filter(l=>l.id!==lid);
+  save(); draw();
+}
+
+/* --- Enviar a autorización --- */
+function enviarAutorizar(id) {
+  const r = getReq(id);
+  if (!r.lines.length) return toast('Agrega al menos una línea','err');
+  advance(id, 4, 'presupuesto enviado a autorización', 'Taller', `Tienes un presupuesto por autorizar (#${id})`);
+}
+
+/* --- Autorización --- */
+function autorizar(id, who, ok, note='') {
+  const r = getReq(id);
+  if (ok && total(r) > LIMIT && who === 'Cliente') {
+    return toast(`Supera ${money(LIMIT)}: requiere autorización de Administración`,'err');
+  }
+  r.authorizations.push({ at:new Date().toISOString(), by:who, decision:ok?'Aprobado':'Rechazado', note });
+  if (ok) advance(id, 5, `presupuesto autorizado por ${who}`, who, `Presupuesto autorizado (#${id})`);
+  else {
+    r.lines = [];
+    advance(id, 3, 'presupuesto rechazado, regresa a diagnóstico', who, `Presupuesto rechazado (#${id})`);
+  }
+}
+
+/* --- Iniciar trabajo --- */
+function iniciarTrabajo(id) {
+  const r = getReq(id);
+  const sinStock = r.lines.filter(l=>l.tipo==='Refacción').find(l=>{
+    const p = state.inventory.find(x=>x.concepto===l.concepto);
+    return !p || p.stock < 1;
+  });
+  if (sinStock) return toast('Sin existencias: '+sinStock.concepto,'err');
+  r.tech = $('#tech'+id)?.value || 'Luis';
+  r.lines.filter(l=>l.tipo==='Refacción').forEach(l=>{
+    const p = state.inventory.find(x=>x.concepto===l.concepto);
+    if (p) { p.stock--; log(`Inventario: -1 ${p.concepto} (quedan ${p.stock})`,'Inventario'); }
+  });
+  r.tasks = [
+    {id:uid(), label:'Realizar diagnóstico confirmado', done:false},
+    {id:uid(), label:'Sustituir refacciones indicadas', done:false},
+    {id:uid(), label:'Pruebas de funcionamiento', done:false},
+    {id:uid(), label:'Revisión final y limpieza', done:false}
+  ];
+  advance(id, 6, 'trabajo iniciado con '+r.tech, 'Taller', `Tu vehículo está en reparación (#${id})`);
+}
+function toggleTask(id, tid) {
+  const r = getReq(id);
+  const t = r.tasks.find(t=>t.id===tid);
+  if (t) { t.done = !t.done; save(); draw(); }
+}
+
+/* --- Marcar terminado --- */
+function marcarListo(id) {
+  const r = getReq(id);
+  const allDone = r.tasks.every(t=>t.done);
+  if (!allDone) return toast('Completa todas las tareas','err');
+  advance(id, 7, 'trabajo terminado, revisión final OK', 'Taller', `Tu vehículo está listo (#${id})`);
+}
+
+/* --- Entrega --- */
+function entregar(id) {
+  const r = getReq(id);
+  state.history.unshift({ fecha:today(), motivo:r.motive, estado:'Entregada' });
+  advance(id, 8, 'vehículo entregado (cliente conforme)', 'Taller', `Servicio entregado, ¡califícanos! (#${id})`);
+}
+function calificar(id, n, note='') {
+  const r = getReq(id);
+  r.rating = n; r.ratingNote = note;
+  addTimeline(id, 'Cliente', `calificación: ${n}★`);
+  log(`#${id}: calificación ${n}★`, 'Cliente');
+  save(); closeModal(); draw(); toast('¡Gracias por calificar!','succ');
+}
+
+/* --- Pagos --- */
+function pagar(n, ok) {
+  const c = state.cuotas[n-1];
+  if (ok === false) {
+    c.estado = 'Fallida'; c.intentos++;
+    log(`Cuota ${n}: cargo fallido (intento ${c.intentos})`, 'Pasarela');
+    notify(`Cargo fallido en la cuota ${n}. Se reintentará.`);
+    toast('Cargo fallido','err');
+  } else {
+    c.estado = 'Pagada';
+    log(`Cuota ${n}: pago recibido ${money(CUOTA)}`, 'Pasarela');
+    toast('Pago registrado','succ');
+  }
+  save(); draw();
+}
+function resurtir(i, qty=5) {
+  const p = state.inventory[i];
+  p.stock += qty;
+  log(`Inventario: +${qty} ${p.concepto} (quedan ${p.stock})`, 'Taller');
+  save(); draw(); toast('Inventario actualizado','succ');
+}
+
+/* --- Cliente nuevo --- */
+function newClient() {
+  const nombre = $('#nc-nombre').value.trim();
+  const email = $('#nc-email').value.trim();
+  const tel = $('#nc-tel').value.trim();
+  const marca = $('#nc-marca').value.trim();
+  const modelo = $('#nc-modelo').value.trim();
+  const year = +$('#nc-year').value;
+  const placas = $('#nc-placas').value.trim();
+  if (!nombre || !marca || !modelo) return toast('Completa los campos requeridos','err');
+  const cid = state.counters.client++;
+  const vid = state.counters.vehicle++;
+  state.clients.push({ id:cid, nombre, email, tel, rfc:'', created:today() });
+  state.vehicles.push({ id:vid, clientId:cid, marca, modelo, year, placas, vin:'', km:0 });
+  log(`Cliente creado: ${nombre} (${marca} ${modelo})`, 'Administración');
+  save(); closeModal(); draw();
+  toast('Cliente registrado','succ');
+}
+
+/* --- Inventario nueva pieza --- */
+function newInventory() {
+  const concepto = $('#ni-concepto').value.trim();
+  const marca = $('#ni-marca').value.trim();
+  const precio = +$('#ni-precio').value;
+  const stock = +$('#ni-stock').value;
+  const min = +$('#ni-min').value;
+  if (!concepto || !precio) return toast('Completa los campos','err');
+  state.inventory.push({ id:state.counters.inv++, concepto, marca, precio, stock:stock||0, min:min||1 });
+  log(`Inventario: alta ${concepto}`, 'Taller');
+  save(); closeModal(); draw(); toast('Pieza agregada','succ');
+}
+
+/* ============================================================
+   UI: header, tabs, roles
+   ============================================================ */
+const ROLES = {
+  cliente: { icon:'👤', label:'Cliente', desc:'Consulta tu plan, paga cuotas, solicita servicio, autoriza presupuestos y califica.' },
+  taller: { icon:'🔧', label:'Taller', desc:'Recibe vehículos, diagnostica, cotiza con piezas del inventario y entrega.' },
+  admin: { icon:'📊', label:'Administrador', desc:'Agenda citas, autoriza, supervisa cobranza y revisa reportes.' }
+};
+const TABS = {
+  cliente:[
+    {k:'inicio', label:'Inicio', icon:'🏠'},
+    {k:'solicitudes', label:'Solicitudes', icon:'📋'},
+    {k:'pagos', label:'Mis pagos', icon:'💳'},
+    {k:'historial', label:'Historial', icon:'🕘'}
+  ],
+  taller:[
+    {k:'cola', label:'Cola de trabajo', icon:'🔧'},
+    {k:'inventario', label:'Inventario', icon:'📦'}
+  ],
+  admin:[
+    {k:'panel', label:'Panel', icon:'📊'},
+    {k:'solicitudes', label:'Solicitudes', icon:'📋'},
+    {k:'clientes', label:'Clientes', icon:'👥'},
+    {k:'cobranza', label:'Cobranza', icon:'💰'},
+    {k:'reportes', label:'Reportes', icon:'📈'},
+    {k:'bitacora', label:'Bitácora', icon:'📜'}
+  ]
+};
+let role = null;
+let tab = { cliente:'inicio', taller:'cola', admin:'panel' };
+
+function setRole(r) { role = r; draw(); window.scrollTo(0,0); }
+function setTab(k) { tab[role] = k; draw(); }
+
+function draw() {
+  const rp = $('#role-pill');
+  rp.innerHTML = role
+    ? `<div class="role-pill">${ROLES[role].icon} ${ROLES[role].label}<button ${A('setRole', null)}>Cambiar</button></div>`
+    : '';
+  const tabs = $('#tabs');
+  if (!role) { tabs.innerHTML=''; $('#v').innerHTML = landing(); return; }
+  tabs.innerHTML = `<div class="tabs">${TABS[role].map(t=>{
+    const cnt = tabCount(role, t.k);
+    return `<button class="tab ${tab[role]===t.k?'on':''}" ${A('setTab', t.k)}>${t.icon} ${t.label}${cnt?`<span class="cnt">${cnt}</span>`:''}</button>`;
+  }).join('')}</div>`;
+  const views = { cliente:{inicio:vClienteInicio, solicitudes:vClienteSolicitudes, pagos:vClientePagos, historial:vClienteHistorial}, taller:{cola:vTallerCola, inventario:vTallerInventario}, admin:{panel:vAdminPanel, solicitudes:vAdminSolicitudes, clientes:vAdminClientes, cobranza:vAdminCobranza, reportes:vAdminReportes, bitacora:vAdminBitacora} };
+  $('#v').innerHTML = views[role][tab[role]]();
+  updateNotifBadge();
+}
+
+function tabCount(role, k) {
+  if (role==='cliente' && k==='solicitudes') return state.requests.filter(r=>r.stage<8).length || '';
+  if (role==='taller' && k==='cola') return state.requests.filter(r=>r.stage>0 && r.stage<8).length || '';
+  if (role==='admin' && k==='solicitudes') return state.requests.filter(r=>r.stage<8).length || '';
+  if (role==='admin' && k==='cobranza') return state.cuotas.filter(c=>c.estado==='Fallida').length || '';
+  return '';
+}
+
+/* ============================================================
+   VISTA: LANDING
+   ============================================================ */
+function landing() {
+  return `<div class="landing">
+    <h1>Plataforma de servicios automotrices</h1>
+    <p>Simulación interactiva del flujo completo. Elige una perspectiva para explorar.</p>
+    <div class="role-cards">
+      ${Object.entries(ROLES).map(([k,r])=>`
+        <div class="role-card" ${A('setRole', k)}>
+          <span class="ic">${r.icon}</span>
+          <h3>${r.label}</h3>
+          <p>${r.desc}</p>
+          <button class="btn">Entrar →</button>
+        </div>`).join('')}
+    </div>
+    <p class="note">💾 Los datos se guardan en tu navegador. Usa <b>reiniciar</b> desde configuración si necesitas empezar de nuevo.</p>
+  </div>`;
+}
+
+/* ============================================================
+   VISTA: CLIENTE
+   ============================================================ */
+function vClienteInicio() {
+  const nx = state.cuotas.find(c=>c.estado!=='Pagada');
+  const pagadas = state.cuotas.filter(c=>c.estado==='Pagada').length;
+  const activas = state.requests.filter(r=>r.stage<8);
+  const entregadas = state.requests.filter(r=>r.stage===8);
+  return `
+  <div class="page-head">
+    <div><h1>Hola, Carlos 👋</h1><p>Todo lo de tu vehículo en un solo lugar.</p></div>
+  </div>
+  <div class="grid" style="margin-bottom:14px">
+    <div class="card plan">
+      <h3>Mi plan</h3>
+      <b style="font-size:16px">${state.plan.nombre}</b>
+      <p class="mu" style="margin:4px 0 0">${state.plan.meses} meses · ${pagadas}/24 cuotas</p>
+      <div class="progress"><i style="width:${(pagadas/24*100).toFixed(1)}%"></i></div>
+    </div>
+    <div class="card">
+      <h3 style="display:flex;gap:6px;align-items:center">🚘 Mi vehículo</h3>
+      <b>${state.vehicles[0].marca} ${state.vehicles[0].modelo} ${state.vehicles[0].year}</b>
+      <p class="mu small" style="margin:4px 0 0">Placas ${state.vehicles[0].placas} · ${state.vehicles[0].km.toLocaleString('es-MX')} km</p>
+    </div>
+    <div class="card">
+      <h3>💳 Próxima cuota</h3>
+      <b style="font-size:22px">${nx?money(CUOTA):'—'}</b>
+      <p class="mu small" style="margin:4px 0 0">${nx?fmtDate(nx.fecha):'Sin pendientes'}</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>🔔 Actividad reciente</h3></div>
+    ${state.notifications.slice(0,5).map(n=>`<div style="padding:8px 0;border-bottom:1px solid var(--bd);display:flex;gap:10px;align-items:center;font-size:13.5px">
+      <span class="dot" style="color:${n.read?'var(--bd2)':'var(--ac)'}"></span>
+      <span style="flex:1">${n.text}</span>
+      <span class="muted small">${nowTime()}</span>
+    </div>`).join('') || '<p class="muted small" style="margin:0">Sin notificaciones.</p>'}
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>📝 Solicitar servicio</h3></div>
+    <div class="row">
+      <div class="field" style="flex:2;min-width:200px"><label>Motivo</label>
+        <select class="select" id="rq-motive">
+          <option>Ruido en la suspensión</option>
+          <option>Servicio preventivo</option>
+          <option>Revisión de frenos</option>
+          <option>Falla eléctrica</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="field" style="flex:1"><label>Disponibilidad</label>
+        <select class="select" id="rq-avail"><option>Mañana</option><option>Tarde</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Descripción (opcional)</label>
+      <textarea id="rq-desc" placeholder="Describe el problema con más detalle…"></textarea>
+    </div>
+    <button class="btn" ${A('newRequest')}>Enviar solicitud</button>
+  </div>
+  ${activas.length ? `<div class="card"><div class="card-h"><h3>Solicitudes activas</h3></div>
+    ${activas.map(r=>reqMiniCard(r)).join('')}
+  </div>` : ''}
+  ${entregadas.length ? `<div class="card"><div class="card-h"><h3>Por calificar</h3></div>
+    ${entregadas.map(r=>`<div style="padding:12px 0;border-bottom:1px solid var(--bd)">
+      <div class="row" style="align-items:center">
+        <span style="flex:1"><b>#${r.id}</b> · ${r.motive}</span>
+        ${r.rating?`<span class="tag ok">Calificaste ${'★'.repeat(r.rating)}</span>`:`<button class="btn sm" ${A('openRate', r.id)}>Calificar</button>`}
+      </div>
+    </div>`).join('')}
+  </div>` : ''}
+  `;
+}
+
+function reqMiniCard(r) {
+  return `<div style="padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer" ${A('openDetail', r.id)}>
+    <div class="row" style="align-items:center;margin-bottom:4px">
+      <b style="flex:1">#${r.id} · ${r.motive}</b>
+      ${stageTag(r.stage)}
+    </div>
+    ${stepper(r)}
+  </div>`;
+}
+
+function vClienteSolicitudes() {
+  const r = state.requests;
+  return `<div class="page-head"><div><h1>Mis solicitudes</h1><p>Historial completo de atenciones.</p></div>
+    <div class="actions"><button class="btn ghost sm" ${A('setTab','inicio')}>+ Nueva</button></div></div>
+    <div class="card">${r.length?r.map(reqMiniCard).join(''):`<div class="empty"><span class="ic">🛠️</span><b>Sin solicitudes</b><p>Crea una desde el inicio.</p></div>`}</div>`;
+}
+
+function vClientePagos() {
+  const total = state.cuotas.length;
+  const pagadas = state.cuotas.filter(c=>c.estado==='Pagada').length;
+  const fallidas = state.cuotas.filter(c=>c.estado==='Fallida').length;
+  const nx = state.cuotas.find(c=>c.estado!=='Pagada');
+  return `<div class="page-head"><div><h1>Mis pagos</h1><p>Calendario de cuotas del contrato.</p></div></div>
+  <div class="grid" style="margin-bottom:14px">
+    <div class="card kpi"><div class="ico ok">✓</div><div><b>${pagadas}</b><small>Cuotas pagadas</small></div></div>
+    <div class="card kpi"><div class="ico wa">⏳</div><div><b>${total-pagadas-fallidas}</b><small>Programadas</small></div></div>
+    <div class="card kpi"><div class="ico er">⚠</div><div><b>${fallidas}</b><small>Fallidas</small></div></div>
+  </div>
+  <div class="card"><div class="card-h"><h3>Calendario · 24 cuotas (días 1 y 15)</h3></div>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Fecha</th><th class="num">Monto</th><th>Estado</th><th></th></tr></thead>
+      <tbody>${state.cuotas.map(c=>`<tr>
+        <td>${c.n}</td><td>${fmtDate(c.fecha)}</td><td class="num">${money(CUOTA)}</td>
+        <td>${cuotaTag(c)}${c.intentos?` <span class="muted small">(${c.intentos} intento${c.intentos>1?'s':''})</span>`:''}</td>
+        <td>${nx && nx.n===c.n?`<button class="btn sm" ${A('pagar', c.n)}>Pagar ahora</button>`:''}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>
+  </div>`;
+}
+
+function vClienteHistorial() {
+  return `<div class="page-head"><div><h1>Historial del vehículo</h1><p>Servicios previos registrados.</p></div></div>
+  <div class="card"><div class="timeline">
+    ${state.history.map(h=>`<div class="tl-item ok"><div><b>${h.motivo}</b></div><div class="meta">${fmtDate(h.fecha)} · ${h.estado}</div></div>`).join('') || '<p class="muted">Sin historial.</p>'}
+  </div></div>`;
+}
+
+/* ============================================================
+   VISTA: TALLER
+   ============================================================ */
+function vTallerCola() {
+  const q = state.requests.filter(r=>r.stage>0 && r.stage<8);
+  return `<div class="page-head"><div><h1>Cola de trabajo</h1><p>Capacidad hoy: <b>${q.length}/6</b> vehículos · Técnicos: Luis, Marta</p></div></div>
+  ${q.length ? q.map(r=>{
+    let actions = '';
+    const s = r.stage;
+    if (s===1) actions = `<div class="divider"></div>
+      <div class="field"><label>Kilometraje de recepción <span class="req">*</span></label>
+        <input class="input" id="km${r.id}" type="number" placeholder="Ej. 48200"></div>
+      <div style="display:grid;gap:6px;margin:8px 0">
+        ${CHECKLIST.map((c,i)=>`<label class="check"><input type="checkbox" id="ck${r.id}_${i}"> ${c}</label>`).join('')}
+      </div>
+      <button class="btn succ" ${A('recibir', r.id)}>Registrar recepción</button>`;
+    if (s===2) actions = `<div class="divider"></div><button class="btn" ${A('iniciarDiagnostico', r.id)}>Iniciar diagnóstico</button>`;
+    if (s===3) actions = `<div class="divider"></div>${quoteTable(r, true)}
+      <div class="row" style="margin-top:10px">
+        <div class="field" style="flex:1"><label>Pieza del inventario</label>
+          <select class="select" id="pz${r.id}"><option value="">— Seleccionar —</option>
+            ${state.inventory.map(x=>`<option value="${x.id}">${x.concepto} · ${money(x.precio)} · stock ${x.stock}</option>`).join('')}
+          </select></div>
+        <div class="field" style="flex:1"><label>O concepto libre</label>
+          <input class="input" id="c${r.id}" placeholder="Ej. Mano de obra"></div>
+        <div class="field" style="width:130px"><label>Tipo</label>
+          <select class="select" id="tp${r.id}"><option>Mano de obra</option><option>Refacción</option></select></div>
+        <div class="field" style="width:110px"><label>Monto</label>
+          <input class="input" id="m${r.id}" type="number" placeholder="0"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn ghost sm" ${A('addLine', r.id)}>+ Agregar línea</button>
+        <button class="btn" ${A('enviarAutorizar', r.id)}>Enviar a autorización</button>
+      </div>`;
+    if (s===4) actions = `<div class="divider"></div><div class="tag wa">Esperando autorización · ${money(total(r))}</div>`;
+    if (s===5) actions = `<div class="divider"></div>
+      <p class="muted small">Autorizado por ${r.authorizations.slice(-1)[0]?.by || '—'}</p>
+      <div class="row">
+        <div class="field"><label>Técnico</label><select class="select" id="tech${r.id}"><option>Luis</option><option>Marta</option></select></div>
+        <button class="btn succ" ${A('iniciarTrabajo', r.id)}>Iniciar trabajo</button>
+      </div>`;
+    if (s===6) actions = `<div class="divider"></div>
+      <p class="muted small">Técnico: <b>${r.tech}</b></p>
+      <div style="display:grid;gap:6px;margin:8px 0">
+        ${r.tasks.map(t=>`<label class="check ${t.done?'done':''}" ${A('toggleTask', r.id, t.id)}><input type="checkbox" ${t.done?'checked':''} onclick="event.preventDefault()"> ${t.label}</label>`).join('')}
+      </div>
+      <button class="btn" ${A('marcarListo', r.id)}>Marcar terminado</button>`;
+    if (s===7) actions = `<div class="divider"></div><button class="btn succ" ${A('entregar', r.id)}>Entregar al cliente</button>`;
+    return `<div class="card">
+      <div class="card-h"><h3>#${r.id} · ${getVehicle(r.vehicleId).marca} ${getVehicle(r.vehicleId).modelo} · ${r.motive}</h3>${stageTag(s)}</div>
+      ${stepper(r)}
+      ${actions}
+    </div>`;
+  }).join('') : `<div class="card"><div class="empty"><span class="ic">🔧</span><b>Nada en cola</b><p>Crea una solicitud como Cliente y agéndala como Administrador.</p></div></div>`}`;
+}
+
+function vTallerInventario() {
+  const low = state.inventory.filter(p=>p.stock < p.min).length;
+  return `<div class="page-head"><div><h1>Inventario</h1><p>${low?`<span style="color:var(--wa)">⚠ ${low} pieza(s) bajo mínimo</span>`:'Todo en niveles correctos'}</p></div>
+    <div class="actions"><button class="btn" ${A('openNewInventory')}>+ Nueva pieza</button></div></div>
+    <div class="card"><div class="tw"><table>
+      <thead><tr><th>Concepto</th><th>Marca</th><th class="num">Precio</th><th>Existencias</th><th></th></tr></thead>
+      <tbody>${state.inventory.map((p,i)=>`<tr>
+        <td>${p.concepto}</td><td class="muted">${p.marca||'—'}</td>
+        <td class="num">${money(p.precio)}</td>
+        <td>${p.stock < p.min ? `<span class="tag wa">${p.stock} · bajo (mín ${p.min})</span>` : `<span class="tag ok">${p.stock}</span>`}</td>
+        <td><button class="btn sm ghost" ${A('resurtir', i, 5)}>+5</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div>
+    <p class="muted small" style="margin:10px 0 0">Al iniciar un trabajo se descuenta cada refacción del presupuesto. Sin existencias, el trabajo no inicia.</p>
+  </div>`;
+}
+
+/* ============================================================
+   VISTA: ADMINISTRADOR
+   ============================================================ */
+function vAdminPanel() {
+  const pagadas = state.cuotas.filter(c=>c.estado==='Pagada').length;
+  const porAutorizar = state.requests.filter(r=>r.stage===4).length;
+  const abiertas = state.requests.filter(r=>r.stage<8).length;
+  return `<div class="page-head"><div><h1>Panel general</h1><p>Resumen de la operación.</p></div>
+    <div class="actions"><button class="btn plain sm" ${A('reset')}>Reiniciar demo</button></div></div>
+  <div class="grid" style="margin-bottom:14px">
+    <div class="card kpi"><div class="ico">👥</div><div><b>${state.clients.length}</b><small>Clientes activos</small></div></div>
+    <div class="card kpi"><div class="ico wa">📋</div><div><b>${abiertas}</b><small>Solicitudes abiertas</small></div></div>
+    <div class="card kpi"><div class="ico ok">💰</div><div><b>${money(pagadas*CUOTA)}</b><small>Cobrado</small></div></div>
+    <div class="card kpi"><div class="ico er">⏳</div><div><b>${porAutorizar}</b><small>Por autorizar</small></div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="card-h"><h3>Solicitudes por etapa</h3></div>
+      ${STAGES.map((s,i)=>{
+        const n = state.requests.filter(r=>r.stage===i).length;
+        const pct = state.requests.length ? n/state.requests.length*100 : 0;
+        return `<div class="chart-row"><div class="lbl"><span>${i+1}. ${s}</span><b>${n}</b></div>
+          <div class="bar"><i style="width:${pct}%"></i></div></div>`;
+      }).join('')}
+    </div>
+    <div class="card"><div class="card-h"><h3>Alertas operativas</h3></div>
+      ${state.inventory.filter(p=>p.stock < p.min).map(p=>`<div style="padding:8px 0;border-bottom:1px solid var(--bd);font-size:13.5px">⚠ <b>${p.concepto}</b> · ${p.stock} unidades (mín ${p.min})</div>`).join('') || '<p class="muted small" style="margin:0">Sin alertas de inventario.</p>'}
+      ${state.cuotas.filter(c=>c.estado==='Fallida').length ? `<p class="muted small" style="margin:8px 0 0">💳 ${state.cuotas.filter(c=>c.estado==='Fallida').length} cuota(s) con cobro fallido.</p>`:''}
+    </div>
+  </div>`;
+}
+
+function vAdminSolicitudes() {
+  const filter = window.__solFilter || 'todas';
+  const list = state.requests.filter(r => filter==='todas' ? true : filter==='abiertas' ? r.stage<8 : r.stage===4);
+  return `<div class="page-head"><div><h1>Solicitudes</h1><p>Gestiona agenda, autorizaciones y seguimiento.</p></div></div>
+  <div class="chips" style="margin-bottom:14px">
+    ${[['todas','Todas'],['abiertas','Abiertas'],['autorizar','Por autorizar']].map(([k,l])=>`<button class="chip ${filter===k?'on':''}" ${A('setSolFilter', k)}>${l}</button>`).join('')}
+  </div>
+  <div class="card">${list.length ? list.map(r=>`
+    <div style="padding:12px 0;border-bottom:1px solid var(--bd)">
+      <div class="row" style="align-items:center;margin-bottom:6px">
+        <div style="flex:1"><b>#${r.id} · ${r.motive}</b><div class="muted small">${getClient(r.clientId).nombre} · ${getVehicle(r.vehicleId).marca} ${getVehicle(r.vehicleId).modelo} · ${r.availability}</div></div>
+        ${stageTag(r.stage)}
+      </div>
+      <div class="row" style="gap:6px">
+        ${r.stage===0 ? `<input class="input" type="date" id="ag${r.id}" style="max-width:180px"><button class="btn sm" ${A('agendar', r.id)}>Agendar</button>`:''}
+        ${r.stage===4 ? `<b style="margin-left:auto">${money(total(r))}</b>
+          <button class="btn sm succ" ${A('autorizar', r.id, 'Administración', true)}>Autorizar</button>
+          <button class="btn sm dang" ${A('autorizar', r.id, 'Administración', false)}>Rechazar</button>`:''}
+        <button class="btn sm plain" style="margin-left:auto" ${A('openDetail', r.id)}>Ver detalle</button>
+      </div>
+    </div>`).join('') : `<div class="empty"><span class="ic">📋</span><b>Sin solicitudes</b><p>Las solicitudes de clientes aparecerán aquí.</p></div>`}</div>`;
+}
+function setSolFilter(k) { window.__solFilter = k; draw(); }
+
+function vAdminClientes() {
+  return `<div class="page-head"><div><h1>Clientes</h1><p>Expedientes, vehículos y contratos.</p></div>
+    <div class="actions"><button class="btn" ${A('openNewClient')}>+ Nuevo cliente</button></div></div>
+  <div class="card"><div class="tw"><table>
+    <thead><tr><th>Cliente</th><th>Vehículo</th><th>Plan</th><th>Estado</th><th></th></tr></thead>
+    <tbody>${state.clients.map(c=>{
+      const v = state.vehicles.find(v=>v.clientId===c.id);
+      const r = state.requests.find(r=>r.clientId===c.id && r.stage<8);
+      return `<tr>
+        <td><b>${c.nombre}</b><div class="muted small">${c.email||''}</div></td>
+        <td>${v?`${v.marca} ${v.modelo} ${v.year}<div class="muted small">${v.placas}</div>`:'—'}</td>
+        <td>${c.id===1?state.plan.nombre:'—'}</td>
+        <td>${cuotaTag({estado:'Pagada'})}</td>
+        <td><button class="btn sm plain" ${A('openClient', c.id)}>Ver</button></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div></div>`;
+}
+
+function vAdminCobranza() {
+  const pendientes = state.cuotas.filter(c=>c.estado!=='Pagada').slice(0,8);
+  return `<div class="page-head"><div><h1>Cobranza</h1><p>Próximas cuotas y reintentos.</p></div></div>
+  <div class="card"><div class="tw"><table>
+    <thead><tr><th>#</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>${pendientes.map(c=>`<tr>
+      <td>${c.n}</td><td>${fmtDate(c.fecha)}</td>
+      <td>${cuotaTag(c)}</td>
+      <td>${c.estado==='Fallida' ? `<button class="btn sm" ${A('pagar', c.n)}>Reintentar</button>`
+        : `<button class="btn sm ghost" ${A('pagar', c.n)}>Cobrar</button> <button class="btn sm dang" ${A('pagar', c.n, false)}>Simular fallo</button>`}</td>
+    </tr>`).join('')}</tbody>
+  </table></div></div>`;
+}
+
+function vAdminReportes() {
+  const c = state.cuotas;
+  const n = x => c.filter(y=>y.estado===x).length;
+  const ok = state.requests.filter(r=>r.stage>=5);
+  const rs = state.requests.filter(r=>r.rating);
+  const avg = rs.length ? (rs.reduce((a,r)=>a+r.rating,0)/rs.length).toFixed(1) : '—';
+  const motives = {};
+  state.requests.forEach(r=> motives[r.motive] = (motives[r.motive]||0)+1);
+  const chart = (label, val, max, cls='') => `<div class="chart-row"><div class="lbl"><span>${label}</span><b>${val}</b></div><div class="bar ${cls}"><i style="width:${max?Math.round(val/max*100):0}%"></i></div></div>`;
+  return `<div class="page-head"><div><h1>Reportes</h1><p>Indicadores operativos y financieros.</p></div></div>
+  <div class="grid" style="margin-bottom:14px">
+    <div class="card kpi"><div class="ico ok">🧾</div><div><b>${money(ok.reduce((a,r)=>a+refacciones(r),0))}</b><small>Refacciones cobradas</small></div></div>
+    <div class="card kpi"><div class="ico info">🛡️</div><div><b>${money(ok.reduce((a,r)=>a+(total(r)-refacciones(r)),0))}</b><small>Mano de obra cubierta</small></div></div>
+    <div class="card kpi"><div class="ico wa">⭐</div><div><b>${avg}${avg!=='—'?' ★':''}</b><small>Calificación promedio</small></div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="card-h"><h3>Estado de cuotas</h3></div>
+      ${chart('Pagadas', n('Pagada'), 24, 'ok')}
+      ${chart('Programadas', n('Programada'), 24)}
+      ${chart('Fallidas', n('Fallida'), 24, 'er')}
+    </div>
+    <div class="card"><div class="card-h"><h3>Servicios por motivo</h3></div>
+      ${Object.keys(motives).length ? Object.entries(motives).map(([k,v])=>chart(k, v, Math.max(...Object.values(motives)))).join('') : '<p class="muted small" style="margin:0">Sin datos aún.</p>'}
+    </div>
+  </div>`;
+}
+
+function vAdminBitacora() {
+  return `<div class="page-head"><div><h1>Bitácora</h1><p>Registro de actividad del sistema.</p></div></div>
+  <div class="card">${state.log.map(l=>`
+    <div style="padding:8px 0;border-bottom:1px dashed var(--bd);font-size:13.5px">
+      <span class="muted small">${new Date(l.at).toLocaleString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span>
+      · <b>${l.who}</b> · ${l.text}
+    </div>`).join('') || '<p class="muted">Sin eventos.</p>'}</div>`;
+}
+
+/* ============================================================
+   COMPONENTES COMUNES
+   ============================================================ */
+function stageTag(s) {
+  const cls = s>=8?'ok':s===4?'wa':s>=5?'info':'';
+  return `<span class="tag ${cls}">${STAGES[s]}</span>`;
+}
+function cuotaTag(c) {
+  const cls = c.estado==='Pagada'?'ok':c.estado==='Fallida'?'er':'';
+  return `<span class="tag ${cls}">${c.estado}</span>`;
+}
+function stepper(r) {
+  return `<div class="stepper">${STAGES.map((s,i)=>{
+    const cls = i < r.stage ? 'done' : i === r.stage ? 'current' : '';
+    return `<div class="step ${cls}"><div class="dot-c">${i < r.stage ? '✓' : i+1}</div>${s}</div>`;
+  }).join('')}</div>`;
+}
+function quoteTable(r, edit) {
+  if (!r.lines.length) return `<p class="muted small">Sin líneas aún.</p>`;
+  return `<div class="tw"><table>
+    <thead><tr><th>Concepto</th><th>Tipo</th><th class="num">Monto</th>${edit?'<th></th>':''}</tr></thead>
+    <tbody>${r.lines.map(l=>`<tr>
+      <td>${l.concepto}</td>
+      <td>${l.tipo==='Mano de obra'?'<span class="tag ok">Cubierto por plan</span>':l.tipo}</td>
+      <td class="num">${money(l.monto)}</td>
+      ${edit?`<td><button class="btn sm dang" ${A('delLine', r.id, l.id)}>✕</button></td>`:''}
+    </tr>`).join('')}</tbody>
+  </table></div>
+  <div class="row" style="margin-top:8px;justify-content:space-between">
+    <span class="muted">Total: <b>${money(total(r))}</b></span>
+    <b>A pagar por el cliente: ${money(refacciones(r))}</b>
+  </div>`;
+}
+
+/* ============================================================
+   MODALES
+   ============================================================ */
+function openModal(html) {
+  $('#modal-root').innerHTML = `<div class="modal-bg" data-close><div class="modal" onclick="event.stopPropagation()">${html}</div></div>`;
+}
+function closeModal() { $('#modal-root').innerHTML = ''; }
+
+function openDetail(id) {
+  const r = getReq(id); if (!r) return;
+  const client = getClient(r.clientId);
+  const vehicle = getVehicle(r.vehicleId);
+  const canClientAuthorize = role==='cliente' && r.stage===4 && total(r) <= LIMIT;
+  const canAdminAuthorize = role==='admin' && r.stage===4;
+  openModal(`
+    <div class="modal-h">
+      <h2>#${r.id} · ${r.motive}</h2>
+      <button class="modal-x" data-close>×</button>
+    </div>
+    <div class="modal-b">
+      <div class="row" style="margin-bottom:12px">
+        <div style="flex:1"><div class="muted small">Cliente</div><b>${client.nombre}</b></div>
+        <div style="flex:1"><div class="muted small">Vehículo</div><b>${vehicle.marca} ${vehicle.modelo} ${vehicle.year}</b></div>
+        <div>${stageTag(r.stage)}</div>
+      </div>
+      ${stepper(r)}
+      ${r.appointment?`<p class="muted small">📅 Cita: <b>${fmtDate(r.appointment)}</b></p>`:''}
+      ${r.km?`<p class="muted small">📊 Kilometraje: <b>${r.km.toLocaleString('es-MX')} km</b></p>`:''}
+      ${r.tech?`<p class="muted small">🔧 Técnico: <b>${r.tech}</b></p>`:''}
+      ${r.description?`<div class="divider"></div><p class="muted small" style="margin:0">${r.description}</p>`:''}
+      ${r.evidence.length?`<div class="divider"></div><h4 style="font-size:13px;margin-bottom:8px">Evidencia de recepción</h4>
+        <div class="evidence">${r.evidence.map(e=>`<div class="ev done"><span class="ic">📷</span>${e.label}</div>`).join('')}</div>`:''}
+      ${r.lines.length?`<div class="divider"></div><h4 style="font-size:13px;margin-bottom:8px">Presupuesto</h4>${quoteTable(r, false)}`:''}
+      ${r.tasks.length?`<div class="divider"></div><h4 style="font-size:13px;margin-bottom:8px">Tareas del trabajo</h4>
+        <div style="display:grid;gap:6px">${r.tasks.map(t=>`<div class="check ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} disabled> ${t.label}</div>`).join('')}</div>`:''}
+      <div class="divider"></div>
+      <h4 style="font-size:13px;margin-bottom:8px">Línea de tiempo</h4>
+      <div class="timeline">
+        ${(r.timeline||[]).map(t=>`<div class="tl-item"><div>${t.text}</div><div class="meta">${new Date(t.at).toLocaleString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})} · ${t.who}</div></div>`).join('')}
+      </div>
+      ${r.rating?`<div class="divider"></div><p>⭐ Calificación del cliente: <b>${'★'.repeat(r.rating)}</b>${r.ratingNote?`<br><span class="muted small">${r.ratingNote}</span>`:''}</p>`:''}
+    </div>
+    <div class="modal-f">
+      <button class="btn plain" data-close>Cerrar</button>
+      ${canClientAuthorize?`<button class="btn dang" ${A('autorizar', r.id, 'Cliente', false)}>Rechazar</button>
+        <button class="btn succ" ${A('autorizar', r.id, 'Cliente', true)}>Autorizar</button>`:''}
+      ${canAdminAuthorize?`<button class="btn dang" ${A('autorizar', r.id, 'Administración', false)}>Rechazar</button>
+        <button class="btn succ" ${A('autorizar', r.id, 'Administración', true)}>Autorizar</button>`:''}
+    </div>
+  `);
+}
+
+function openRate(id) {
+  const r = getReq(id); if (!r) return;
+  openModal(`
+    <div class="modal-h"><h2>Calificar servicio #${id}</h2><button class="modal-x" data-close>×</button></div>
+    <div class="modal-b">
+      <p class="muted" style="margin-top:0">¿Cómo fue tu experiencia?</p>
+      <div style="display:flex;gap:8px;font-size:32px;justify-content:center;margin:14px 0" id="stars">
+        ${[1,2,3,4,5].map(n=>`<span style="cursor:pointer;color:var(--bd2)" data-star="${n}" onclick="pickStar(${n})">★</span>`).join('')}
+      </div>
+      <div class="field"><label>Comentario (opcional)</label><textarea id="rate-note" placeholder="Cuéntanos más…"></textarea></div>
+    </div>
+    <div class="modal-f">
+      <button class="btn plain" data-close>Cancelar</button>
+      <button class="btn succ" id="rate-confirm" disabled ${A('submitRate', id)}>Enviar calificación</button>
+    </div>
+  `);
+  window.__rate = 0;
+}
+function pickStar(n) {
+  window.__rate = n;
+  $$('#stars span').forEach(s=>{
+    s.style.color = +s.dataset.star <= n ? '#f59e0b' : 'var(--bd2)';
+  });
+  $('#rate-confirm').disabled = false;
+}
+function submitRate(id) {
+  const n = window.__rate;
+  if (!n) return toast('Elige una calificación','err');
+  calificar(id, n, $('#rate-note')?.value.trim());
+}
+
+function openNewClient() {
+  openModal(`
+    <div class="modal-h"><h2>Nuevo cliente</h2><button class="modal-x" data-close>×</button></div>
+    <div class="modal-b">
+      <h4 style="font-size:13px;margin-bottom:10px">Datos de contacto</h4>
+      <div class="row">
+        <div class="field" style="flex:2"><label>Nombre completo <span class="req">*</span></label><input class="input" id="nc-nombre"></div>
+        <div class="field" style="flex:1"><label>Teléfono</label><input class="input" id="nc-tel"></div>
+      </div>
+      <div class="field"><label>Email</label><input class="input" type="email" id="nc-email"></div>
+      <div class="divider"></div>
+      <h4 style="font-size:13px;margin-bottom:10px">Vehículo</h4>
+      <div class="row">
+        <div class="field" style="flex:1"><label>Marca <span class="req">*</span></label><input class="input" id="nc-marca"></div>
+        <div class="field" style="flex:1"><label>Modelo <span class="req">*</span></label><input class="input" id="nc-modelo"></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1"><label>Año</label><input class="input" type="number" id="nc-year" placeholder="2020"></div>
+        <div class="field" style="flex:1"><label>Placas</label><input class="input" id="nc-placas"></div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn plain" data-close>Cancelar</button>
+      <button class="btn" ${A('newClient')}>Guardar</button>
+    </div>
+  `);
+}
+
+function openNewInventory() {
+  openModal(`
+    <div class="modal-h"><h2>Nueva pieza de inventario</h2><button class="modal-x" data-close>×</button></div>
+    <div class="modal-b">
+      <div class="field"><label>Concepto <span class="req">*</span></label><input class="input" id="ni-concepto" placeholder="Ej. Amortiguador trasero"></div>
+      <div class="field"><label>Marca</label><input class="input" id="ni-marca"></div>
+      <div class="row">
+        <div class="field" style="flex:1"><label>Precio <span class="req">*</span></label><input class="input" type="number" id="ni-precio"></div>
+        <div class="field" style="flex:1"><label>Stock inicial</label><input class="input" type="number" id="ni-stock" value="5"></div>
+        <div class="field" style="flex:1"><label>Mínimo</label><input class="input" type="number" id="ni-min" value="2"></div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn plain" data-close>Cancelar</button>
+      <button class="btn" ${A('newInventory')}>Guardar</button>
+    </div>
+  `);
+}
+
+/* ============================================================
+   NOTIFICACIONES
+   ============================================================ */
+function toggleNotif() {
+  const p = $('#notif-panel'); if (p) { p.remove(); return; }
+  const unread = state.notifications.filter(n=>!n.read).length;
+  const panel = document.createElement('div');
+  panel.id = 'notif-panel';
+  panel.className = 'notif-panel';
+  panel.innerHTML = `
+    <div class="nhead">
+      <span>Notificaciones ${unread?`<span class="tag" style="margin-left:6px">${unread} nuevas</span>`:''}</span>
+      <button class="btn plain sm" data-notif-close>Cerrar</button>
+    </div>
+    <div class="nlist">
+      ${state.notifications.length ? state.notifications.map(n=>`
+        <div class="nitem ${n.read?'read':'unread'}" data-nid="${n.id}">
+          <span class="ndot"></span>
+          <div style="flex:1">${n.text}<div class="muted small">${new Date(n.at).toLocaleString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</div></div>
+        </div>`).join('') : '<div style="padding:20px;text-align:center;color:var(--mu);font-size:13px">Sin notificaciones</div>'}
+    </div>
+  `;
+  document.body.appendChild(panel);
+  state.notifications.forEach(n=>n.read = true);
+  save(); updateNotifBadge();
+}
+
+/* ============================================================
+   TEMA
+   ============================================================ */
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('auto-mockup-theme', next);
+  $('#btn-theme').textContent = next === 'dark' ? '☀️' : '🌙';
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init() {
+  load();
+  const savedTheme = localStorage.getItem('auto-mockup-theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  $('#btn-theme').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  $('#btn-theme').onclick = toggleTheme;
+  $('#btn-notif').onclick = toggleNotif;
+  updateNotifBadge();
+  draw();
+}
+init();
+</script>
+</body>
+</html>
